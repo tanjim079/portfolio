@@ -20,6 +20,7 @@ const skillCategories = [
       { name: 'Node.js', level: 'Intermediate' },
       { name: 'Tailwind CSS', level: 'Expert' },
       { name: 'Express', level: 'Intermediate' },
+      { name: 'Typescript', level: 'Intermediate' },
     ]
   },
   {

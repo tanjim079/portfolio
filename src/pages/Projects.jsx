@@ -15,6 +15,18 @@ const projects = [
     demo: 'https://sheikhtanjim.netlify.app/',
   },
   {
+    title: 'StudyFlow AI',
+    description: 'An intelligent, accessible, and offline-resilient academic study planner for university students to organize courses, manage exam deadlines, and track daily progress.',
+    tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Google Gemini AI', 'Zod', 'Vitest', 'Playwright'],
+    features: [
+      'AI-powered schedule generator using Gemini 2.5 Flash with a deterministic offline constraint-satisfaction fallback',
+      'Interactive daily/weekly schedule views, real progress analytics, and RFC 5545 (.ics) calendar export',
+      'Versioned localStorage persistence with JSON backup/recovery and WCAG 2.1 AA accessibility'
+    ],
+    github: 'https://github.com/tanjim079/study-planner-ai.git',
+    demo: 'https://study-planner-ai-sigma.vercel.app/',
+  },
+  {
     title: 'Ukil Chamber',
     description: 'A comprehensive Legal Consultation Platform connecting users with professional lawyers.',
     tech: ['React', 'Node.js', 'Supabase'],
@@ -24,7 +36,7 @@ const projects = [
       'Secure document sharing and storage'
     ],
     github: 'https://github.com/saifulislam735/LawBaba',
-    demo: 'https://ukilchamber.com/',
+    demo: 'https://ukilchamber.vercel.app/',
   },
   {
     title: 'RUET Medical Portal',
@@ -36,7 +48,20 @@ const projects = [
       'Doctor appointment scheduling'
     ],
     github: 'https://github.com/tanjim079/medicalsystem',
-    demo: '#',
+    demo: 'https://ruethealthcenter.netlify.app/',
+  },
+  {
+    title: 'RUET Medical Portal Backend',
+    description: 'A secure REST API for RUET Health Complex, managing authentication, role-based access, clinical records and healthcare operations.',
+    tech: ['Node.js', 'PostgreSQL', 'Zod 4', 'Swagger', 'Helmet', 'CORS'],
+    features: [
+      'Real-time smart appointment and queue management',
+      'Intelligent Notification and Reminder System',
+      'QR-Based Digital Health Card and Certificate Verification',
+      'Advanced Healthcare Analytics and Reporting'
+    ],
+    github: 'https://github.com/tanjim079/medicalsystembackend.git',
+    demo: 'https://ruethealthcenter.netlify.app/',
   },
   {
     title: 'Result Management System',
@@ -72,6 +97,30 @@ const projects = [
       'Score tracking and high scores'
     ],
     github: 'https://github.com/tanjim079/cargame',
+    demo: '#',
+  },
+  {
+    title: 'Technocracy Lite - HACKSPARK',
+    description: 'A 10-hour onsite hackathon to build "RentPi," a real-world rental platform. Developed a microservices architecture including an API Gateway, User Service, Rental Service, Analytics Service, and an Agentic AI Service.',
+    tech: ['Docker', 'Microservices', 'Node.js', 'PostgreSQL', 'MongoDB', 'React'],
+    features: [
+      'Built resilient microservices communicating via internal DNS and HTTP',
+      'Implemented paginated product listings, complex data filtering, and real-time analytics',
+      'Managed PostgreSQL and MongoDB persistence with Docker'
+    ],
+    github: 'https://github.com/tanjim079/hackspark-starter',
+    demo: '#',
+  },
+  {
+    title: 'ICT Fest Hackathon Preliminary',
+    description: 'Developed "CoWork," a REST API for managing bookable rooms inside a coworking space across multiple tenant organizations. Included complex business logic for booking, quota management, and rate limiting.',
+    tech: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Docker'],
+    features: [
+      'Built secure JWT authentication and role-based access control',
+      'Implemented strict business rules preventing double-booking and managing user quotas',
+      'Designed cancellation and refund policies adhering to strict time windows'
+    ],
+    github: 'https://github.com/tanjim079/ICT_Fest_Hackathon_Preliminary',
     demo: '#',
   }
 ];
