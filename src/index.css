@@ -1,52 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Raleway:wght@500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --page: 255 255 255;
+    --ink: 23 23 26;
+    --muted: 95 96 104;
+    --line: 228 228 231;
+    --accent: 20 88 204;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --page: 16 17 19;
+    --ink: 237 237 239;
+    --muted: 160 161 170;
+    --line: 45 46 51;
+    --accent: 125 170 255;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
+
   body {
-    @apply bg-light-bg text-light-text antialiased transition-colors duration-300;
+    @apply bg-page text-ink font-sans antialiased;
   }
-  .dark body {
-    @apply bg-dark-bg text-dark-text;
+
+  h1, h2, h3 {
+    text-wrap: balance;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Raleway', sans-serif;
-    @apply font-bold tracking-tight;
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent rounded-sm;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
+  .shell {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded-lg font-semibold 
-           hover:bg-blue-600 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1;
+    @apply btn border-ink bg-ink text-page hover:border-accent hover:bg-accent;
   }
-  
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold 
-           hover:bg-blue-50 dark:hover:bg-slate-800 transition-all duration-300;
+    @apply btn border-line hover:border-ink;
   }
 
-  .card {
-    @apply bg-white dark:bg-dark-card border border-gray-200 dark:border-slate-700 rounded-xl p-6 
-           shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-dark-hover 
-           transition-all duration-300 transform hover:-translate-y-1;
-  }
-  
-  .badge {
-    @apply text-primary bg-primary/10 dark:bg-primary/5 px-3 py-1 rounded-full text-xs font-medium inline-block transition-all duration-300 hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white hover:-translate-y-1 hover:shadow-md cursor-default;
+  .link {
+    @apply font-medium underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
 
-  .nav-link {
-    @apply text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-medium transition-colors duration-200;
+  .bullets {
+    @apply list-disc space-y-2 pl-4 leading-relaxed text-muted marker:text-muted;
   }
-  
-  .nav-link.active {
-    @apply text-primary font-bold;
+
+  /* Hairline-separated list, flush with the top of its column */
+  .rows > * {
+    @apply border-t border-line py-8 first:border-t-0 first:pt-0 last:pb-0;
+  }
+
+  .rows-tight > * {
+    @apply border-t border-line py-3.5 first:border-t-0 first:pt-0 last:pb-0;
   }
 }
