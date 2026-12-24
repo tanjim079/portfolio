@@ -1,16 +1,15 @@
-import { motion } from 'framer-motion';
-
-export default function SectionWrapper({ children, id, className = "" }) {
+export default function SectionWrapper({ id, title, children }) {
   return (
-    <motion.section
-      id={id}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, type: 'spring', stiffness: 100, damping: 20 }}
-      className={`w-full min-h-screen pt-24 pb-12 ${className}`}
-    >
-      {children}
-    </motion.section>
+    <section id={id} aria-labelledby={`${id}-title`} className="shell">
+      <div className="grid gap-8 border-t border-line py-16 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-12 md:py-24">
+        <h2
+          id={`${id}-title`}
+          className="text-xl font-semibold tracking-tight md:sticky md:top-24 md:self-start md:text-base md:leading-7 md:tracking-normal"
+        >
+          {title}
+        </h2>
+        <div className="min-w-0">{children}</div>
+      </div>
+    </section>
   );
 }

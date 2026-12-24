@@ -25,7 +25,7 @@ Welcome to the source code of my personal developer portfolio! This portfolio is
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
 - **Routing**: [React Router](https://reactrouter.com/)
-- **Typography**: Poppins & Raleway (via Google Fonts)
+- **Typography**: Geist (via Google Fonts)
 
 ## 🏃‍♂️ Getting Started
 

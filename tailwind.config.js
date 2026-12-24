@@ -1,3 +1,5 @@
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,32 +9,17 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      // Values live in src/index.css, one set per theme
       colors: {
-        primary: '#0F6FFF',
-        secondary: '#1F2937',
-        accent: '#06B6D4',
-        dark: {
-          bg: '#0F172A',
-          card: '#1E293B',
-          text: '#F8FAFC',
-          muted: '#94A3B8'
-        },
-        light: {
-          bg: '#F9FAFB',
-          card: '#FFFFFF',
-          text: '#1F2937',
-          muted: '#6B7280'
-        }
+        page: token('page'),
+        ink: token('ink'),
+        muted: token('muted'),
+        line: token('line'),
+        accent: token('accent'),
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
+        sans: ['Geist', 'system-ui', 'sans-serif'],
       },
-      boxShadow: {
-        card: '0 1px 3px rgba(0,0,0,0.1)',
-        'card-hover': '0 10px 25px rgba(0,0,0,0.1)',
-        'card-dark': '0 4px 6px -1px rgba(0,0,0,0.5)',
-        'card-dark-hover': '0 10px 15px -3px rgba(0,0,0,0.5)',
-      }
     },
   },
   plugins: [],

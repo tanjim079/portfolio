@@ -1,5 +1,4 @@
-import { ExternalLink, Folder } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
+import { ChevronDown } from 'lucide-react';
 
 const projects = [
   {
@@ -85,7 +84,6 @@ const projects = [
       'Driver drowsiness monitoring'
     ],
     github: 'https://github.com/tanjim079/DriveSafe-Intelligent-Vehicle-Safety-and-Tracking-System',
-    demo: '#',
   },
   {
     title: '2D Car Game',
@@ -97,7 +95,6 @@ const projects = [
       'Score tracking and high scores'
     ],
     github: 'https://github.com/tanjim079/cargame',
-    demo: '#',
   },
   {
     title: 'Technocracy Lite - HACKSPARK',
@@ -109,7 +106,6 @@ const projects = [
       'Managed PostgreSQL and MongoDB persistence with Docker'
     ],
     github: 'https://github.com/tanjim079/hackspark-starter',
-    demo: '#',
   },
   {
     title: 'ICT Fest Hackathon Preliminary',
@@ -121,66 +117,56 @@ const projects = [
       'Designed cancellation and refund policies adhering to strict time windows'
     ],
     github: 'https://github.com/tanjim079/ICT_Fest_Hackathon_Preliminary',
-    demo: '#',
   }
 ];
 
 export default function Projects() {
   return (
-    <div className="py-16">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-gray-900 dark:text-white">
-          Featured <span className="text-primary">Projects</span>
-        </h1>
-        <p className="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-12">
-          A showcase of my recent work, highlighting my skills in full-stack development and IoT.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <div key={index} className="card flex flex-col h-full group">
-              <div className="flex justify-between items-start mb-4">
-                <div className="p-3 bg-primary/10 rounded-lg text-primary">
-                  <Folder className="w-8 h-8" />
-                </div>
-                <div className="flex gap-3">
-                  <a href={project.github} className="text-gray-500 hover:text-primary dark:text-gray-400 transition-colors">
-                    <FaGithub className="w-6 h-6" />
-                  </a>
-                  <a href={project.demo} className="text-gray-500 hover:text-primary dark:text-gray-400 transition-colors">
-                    <ExternalLink className="w-6 h-6" />
-                  </a>
-                </div>
-              </div>
-
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-
-              <p className="text-gray-600 dark:text-gray-300 mb-6 flex-grow">
-                {project.description}
-              </p>
-
-              <ul className="space-y-2 mb-6 flex-grow">
-                {project.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start text-sm text-gray-600 dark:text-gray-400">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-gray-100 dark:border-slate-700">
-                {project.tech.map((t, idx) => (
-                  <span key={idx} className="text-xs font-medium text-primary bg-primary/5 px-3 py-1 rounded-full transition-all duration-300 hover:bg-primary hover:text-white hover:-translate-y-1 hover:shadow-md cursor-default">
-                    {t}
-                  </span>
-                ))}
-              </div>
+    <div className="rows">
+      {projects.map((project) => (
+        <article key={project.title}>
+          <div className="flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-lg font-medium leading-7">{project.title}</h3>
+            <div className="flex gap-5 text-sm">
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} live site`}
+                  className="link"
+                >
+                  Live site
+                </a>
+              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.title} source code`}
+                className="link"
+              >
+                Source
+              </a>
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+
+          <p className="mt-2 max-w-2xl leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-4 text-sm text-muted">{project.tech.join(', ')}</p>
+
+          <details className="group mt-4">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+              Key features
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <ul className="bullets mt-4 max-w-2xl">
+              {project.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </details>
+        </article>
+      ))}
     </div>
   );
 }

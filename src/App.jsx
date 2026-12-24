@@ -1,6 +1,5 @@
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
 import SectionWrapper from './components/SectionWrapper';
 
 // Pages
@@ -15,44 +14,34 @@ import Contact from './pages/Contact';
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden">
+    <>
       <Navbar />
-      <main className="flex-grow relative">
-        <SectionWrapper id="home" className="pt-24">
-          <Home />
-        </SectionWrapper>
-        
-        <SectionWrapper id="about">
+      <main>
+        <Home />
+        <SectionWrapper id="about" title="About">
           <About />
         </SectionWrapper>
-        
-        <SectionWrapper id="experience">
+        <SectionWrapper id="experience" title="Experience">
           <Experience />
         </SectionWrapper>
-        
-        <SectionWrapper id="projects">
+        <SectionWrapper id="projects" title="Projects">
           <Projects />
         </SectionWrapper>
-        
-        <SectionWrapper id="skills">
+        <SectionWrapper id="skills" title="Skills">
           <Skills />
         </SectionWrapper>
-        
-        <SectionWrapper id="education">
+        <SectionWrapper id="education" title="Education">
           <Education />
         </SectionWrapper>
-        
-        <SectionWrapper id="achievements">
+        <SectionWrapper id="achievements" title="Achievements">
           <Achievements />
         </SectionWrapper>
-        
-        <SectionWrapper id="contact">
+        <SectionWrapper id="contact" title="Contact">
           <Contact />
         </SectionWrapper>
       </main>
       <Footer />
-      <ScrollToTop />
-    </div>
+    </>
   );
 }
 
