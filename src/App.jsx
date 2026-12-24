@@ -18,7 +18,7 @@ function App() {
       <Navbar />
       <main>
         <Home />
-        <SectionWrapper id="about" title="About">
+        <SectionWrapper id="about" title="About" divider={false}>
           <About />
         </SectionWrapper>
         <SectionWrapper id="experience" title="Experience">

@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import SignalLine from '../components/SignalLine';
 
 const socialLinks = [
   { icon: FaGithub, label: 'GitHub', href: 'https://github.com/tanjim079' },
@@ -10,8 +11,8 @@ const socialLinks = [
 export default function Home() {
   return (
     <section id="home" className="shell">
-      <div className="flex flex-col-reverse items-start gap-10 py-16 md:flex-row md:items-center md:justify-between md:gap-16 md:py-28">
-        <div className="max-w-xl">
+      <div className="flex flex-col-reverse items-start gap-10 pb-10 pt-16 md:flex-row md:items-center md:justify-between md:gap-16 md:pb-16 md:pt-28">
+        <div className="rise max-w-xl">
           <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Sheikh Tanjim Ahmed
           </h1>
@@ -46,9 +47,10 @@ export default function Home() {
           alt="Sheikh Tanjim Ahmed"
           width="640"
           height="640"
-          className="h-32 w-32 shrink-0 rounded-lg object-cover md:h-64 md:w-64"
+          className="fade-in h-32 w-32 shrink-0 rounded-lg object-cover md:h-64 md:w-64"
         />
       </div>
+      <SignalLine />
     </section>
   );
 }
