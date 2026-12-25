@@ -13,7 +13,6 @@ const activities = [
   'Graphics Design Team Lead - Notre Dame College Association of RUET',
   'Logistics Team Lead - Notre Dame College Association of RUET',
   'Assistant Organizing Secretary - Notre Dame College Association of RUET',
-  'Former IT Lead - Tarunner Proyas, Bonpara, Natore (Local Voluntary Organization)',
   'Former Campus Ambassador - Trimatrik Rosikota',
   'Former Executive Member - Photographic Society of RUET',
   'Former Member - Notre Dame English Club'
