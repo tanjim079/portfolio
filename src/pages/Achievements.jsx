@@ -12,7 +12,7 @@ const activities = [
   'Design Secretary - RUET ETE Club',
   'Graphics Design Team Lead - Notre Dame College Association of RUET',
   'Logistics Team Lead - Notre Dame College Association of RUET',
-  'Assistant Organizing Secretary - Notre Dame College Association of RUET',
+  'Former Assistant Organizing Secretary - Notre Dame College Association of RUET',
   'Former Campus Ambassador - Trimatrik Rosikota',
   'Former Executive Member - Photographic Society of RUET',
   'Former Member - Notre Dame English Club'
